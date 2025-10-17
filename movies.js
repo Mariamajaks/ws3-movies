@@ -2,18 +2,11 @@ const express = require("express");
 const axios = require("axios");
 const app = express();
 
-<<<<<<< HEAD
 // Use dynamic PORT for Render or default to 5000 locally
 const PORT = process.env.PORT || 5000;
 
 // ✅ Your OMDb API Key
 const API_KEY = "f609bb00";  
-=======
-// Use dynamic PORT in production (Render) and a default for local
-const PORT = process.env.PORT || 5000;
-
-const API_KEY = "f609bb00"; // your OMDb API key
->>>>>>> 2cdbe6a (Add README.md and project files, ignore node_modules)
 const SEARCH = "star wars";
 const API_URL = `http://www.omdbapi.com/?s=${encodeURIComponent(SEARCH)}&apikey=${API_KEY}`;
 
@@ -44,14 +37,16 @@ app.get("/", async (req, res) => {
 
     const html = `
       <!doctype html>
-      <html><head><meta charset="utf-8"><title>OMDb Results</title></head>
-      <body style="font-family:system-ui,Segoe UI,sans-serif;line-height:1.6;padding:16px">
-        <h1>OMDb Search: ${SEARCH}</h1>
-        <table border="1" cellpadding="8" cellspacing="0">
-          <thead><tr><th>Title (Year)</th><th>IMDB ID</th><th>Poster</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </body></html>`;
+      <html>
+        <head><meta charset="utf-8"><title>OMDb Results</title></head>
+        <body style="font-family:system-ui,Segoe UI,sans-serif;line-height:1.6;padding:16px">
+          <h1>OMDb Search: ${SEARCH}</h1>
+          <table border="1" cellpadding="8" cellspacing="0">
+            <thead><tr><th>Title (Year)</th><th>IMDB ID</th><th>Poster</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </body>
+      </html>`;
     res.status(200).send(html);
   } catch (e) {
     console.error("API/Server error:", e.message);
