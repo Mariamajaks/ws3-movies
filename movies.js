@@ -2,11 +2,18 @@ const express = require("express");
 const axios = require("axios");
 const app = express();
 
+<<<<<<< HEAD
 // Use dynamic PORT for Render or default to 5000 locally
 const PORT = process.env.PORT || 5000;
 
 // ✅ Your OMDb API Key
 const API_KEY = "f609bb00";  
+=======
+// Use dynamic PORT in production (Render) and a default for local
+const PORT = process.env.PORT || 5000;
+
+const API_KEY = "f609bb00"; // your OMDb API key
+>>>>>>> 2cdbe6a (Add README.md and project files, ignore node_modules)
 const SEARCH = "star wars";
 const API_URL = `http://www.omdbapi.com/?s=${encodeURIComponent(SEARCH)}&apikey=${API_KEY}`;
 
